@@ -141,6 +141,18 @@ table.comp td u{display:block;height:4px;margin-top:5px;border-radius:2px;backgr
 table.comp td u i{display:block;height:100%;transition:width .3s}
 table.comp td:first-child{white-space:normal;min-width:150px}
 table.comp td{vertical-align:top}
+.ll-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.ll-c{background:var(--sup2);border:1px solid var(--linea);border-left:2px solid var(--a400);border-radius:8px;padding:13px 15px;min-width:0}
+.ll-c.ref{border-left-color:#F2B84B}
+.ll-c>span{display:block;font:600 11px var(--fx);text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+.ll-c>small{display:block;font-size:12.5px;color:var(--tit);margin-top:2px}
+.ll-c>b{display:block;font:500 40px/1.15 var(--ft);font-variant-numeric:tabular-nums;margin-top:6px}.ll-c>b small{font:400 16px var(--fx);color:var(--suave)}
+.ll-c>u{display:block;position:relative;height:6px;margin:8px 0 9px;border-radius:3px;background:rgba(255,255,255,.07);text-decoration:none}
+.ll-c>u i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#B4541E,#F2B84B);transition:width .3s}
+.ll-c>u s{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:var(--tinta);border-radius:1px}
+.ll-c>em{display:block;font:normal 13px var(--fx)}.ll-c>em.si{color:var(--ok)}.ll-c>em.ojo{color:var(--aviso)}
+table.ll{width:100%;margin-top:6px}table.ll tr.ref td{background:rgba(242,184,75,.08)}table.ll tr.act td{color:var(--tinta);font-weight:600}
+table.ll tr.ref td:first-child{box-shadow:inset 2px 0 0 #F2B84B}table.ll tr.act td:first-child{box-shadow:inset 2px 0 0 var(--a400)}
 .ctl label.llave{justify-content:flex-start;font-size:13px;color:var(--tinta);margin-bottom:4px}
 .ctl .seg{margin:6px 0 2px}
 #c-ta{margin-top:6px}
@@ -230,6 +242,9 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
 }
 @media (max-width:420px){.mando{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:640px){table.ll{min-width:0}table.ll th,table.ll td{padding:7px 4px;font-size:11.5px}table.ll th:nth-child(4){white-space:normal}table.ll th{font-size:10px;letter-spacing:.04em}}
+@media (max-width:420px){#tb-llw th:nth-child(2),#tb-llw td:nth-child(2){display:none}}
 </style>
 </head>
 <body data-vista="planta">
@@ -321,7 +336,15 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
 
     <!-- SENSIBILIDAD -->
     <section class="vista" id="v-sensibilidad" hidden>
-      <div class="tit"><h1>Análisis de sensibilidad</h1><p>¿Se puede llegar a la temperatura objetivo con menos metano? Se cambian dos variables: el agua y el exceso de aire.</p></div>
+      <div class="tit"><h1>Análisis de sensibilidad</h1><p>¿A qué temperatura llega el TEG solo, y cuánto metano hace falta para el resto? Se cambian dos variables: el agua del residuo y el exceso de aire (de oxígeno).</p></div>
+      <article class="tarjeta">
+        <h2>Temperatura teórica de llama</h2>
+        <div id="ll-dest" class="ll-d"></div><p class="lee" id="t-ll"></p>
+      </article>
+      <div class="grilla g2">
+        <article class="tarjeta"><h2>Llama según el agua del residuo</h2><div id="g-llw"></div><div id="tb-llw" class="tabla"></div><p class="lee" id="n-llw"></p></article>
+        <article class="tarjeta"><h2>Llama según el exceso de oxígeno</h2><div id="g-lle"></div><div id="tb-lle" class="tabla"></div><p class="lee" id="n-lle"></p></article>
+      </div>
       <article class="tarjeta">
         <div class="cab"><h2>Variación del contenido de agua</h2><div id="eje" class="seg"><button type="button" data-y="metano">Metano</button><button type="button" data-y="balance">Balance de energía</button></div></div>
         <div id="g-agua"></div><p class="lee" id="n-agua"></p>
@@ -362,7 +385,7 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
       <div id="pasos-c" class="pasos-c"></div>
       <article class="tarjeta"><h2>Contraste con el trabajo</h2><div id="contraste" class="tabla"></div><ul class="notas" id="notas"></ul></article>
       <article class="tarjeta sup"><h2>Suposiciones del modelo</h2>
-        <ul class="notas"><li>Cámara adiabática, en régimen estacionario.</li><li>Combustión completa del TEG y del metano.</li><li>Gases ideales; aire con 21 % de O₂ y 79 % de N₂.</li><li>Todo entra a 25 °C (salvo el aire, si pasa por el recuperador); el agua del residuo se vaporiza a 100 °C.</li><li>El recuperador no tiene pérdidas: todo el calor que ceden los gases lo recibe el aire.</li><li>El residuo es solo TEG y agua, sin impurezas.</li></ul>
+        <ul class="notas"><li>Cámara adiabática, en régimen estacionario.</li><li>Combustión completa del TEG y del metano.</li><li>Gases ideales; aire con 21 % de O₂ y 79 % de N₂.</li><li>La temperatura teórica de llama se calcula sin metano: solo el calor del TEG.</li><li>Todo entra a 25 °C (salvo el aire, si pasa por el recuperador); el agua del residuo se vaporiza a 100 °C.</li><li>El recuperador no tiene pérdidas: todo el calor que ceden los gases lo recibe el aire.</li><li>El residuo es solo TEG y agua, sin impurezas.</li></ul>
       </article>
     </section>
 
@@ -573,6 +596,9 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
     return (a + b) / 2 - 273.15;
   }
 
+  // Temperatura teórica de llama: a dónde llega el TEG solo, sin metano auxiliar [°C]
+  function tLlama(e) { return tAdiabatica(e, 0); }
+
   // corrientes y energías de la cámara con x kmol/s de metano a la temperatura TK
   function armar(e, x, TK, t) {
     var r = { e: e, TK: TK, t: t, x: x, mCH4: x * PM.CH4 };
@@ -660,7 +686,7 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
   }
 
   var M = { R: R, PM: PM, CP: CP, HF: HF, DH_TEG: DH_TEG, DH_CH4: DH_CH4, LVAP: LVAP, T0: T0, TEB: TEB,
-    dh: dh, terminos: terminos, resolver: resolver, conMetano: conMetano, enfriar: enfriar, tAdiabatica: tAdiabatica, sobra: sobra,
+    dh: dh, terminos: terminos, resolver: resolver, conMetano: conMetano, enfriar: enfriar, tAdiabatica: tAdiabatica, tLlama: tLlama, sobra: sobra,
     aguaEquilibrio: aguaEquilibrio, preconcentrar: preconcentrar,
     BASE: { m: 5, w: 0.75, ea: 0.30, T: 1100 } };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.MODELO = M;
@@ -1491,6 +1517,7 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
       fila('Calor recuperado de los gases', 0, R.recup, 0, 'kJ/s', C.AIRE, 1) +
       fila('Aire de combustión', A.mAire, B.mAire, 1, 'kg/s', C.N2) +
       fila('Metano auxiliar', A.mCH4, mB, 3, 'kg/s', C.CH4) +
+      fila('Llama teórica, sin metano', A.Tsin, R.nec.Tsin == null ? 100 : R.nec.Tsin, 0, '°C', C.CH4, 1) +
       fila('Temperatura de la cámara', 1100, B.Treal, 0, '°C', C.HUMO, 1) + '</tbody></table>';
     var ah = A.mCH4 - mB;
     $('#t-comp').innerHTML = igual ? 'Los dos casos son iguales. Bajá el agua, encendé el recuperador o probá uno de estos botones para ver la diferencia.' :
@@ -1503,7 +1530,51 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
   /* ---------- sensibilidad ---------- */
   var HOJA = [[75, 3851.295584], [70, -125.6348632], [65, -4102.565311], [60, -8079.495758], [55, -12056.42621], [50, -16033.35665]];
   var mapaClave = '', MAPA = null;
+  // valores de referencia del informe (°C), para contrastar con el balance
+  var REF_W = [[75, 824], [72.5, 903], [70, 973], [65, 1092], [60, 1191], [55, 1274], [50, 1345]], REF_E = [[0, 926], [15, 872], [30, 824], [45, 781], [60, 743]];
+  function llama() {
+    var ta = TA(), wC = R.w1, mC = R.nec.e.m, To = S.T, gr = function (v) { return v == null ? 'menos de 100 °C' : f(v, 0) + ' °C'; };
+    var TL = function (w, ea) { return M.tLlama({ m: mC, w: w, ea: ea, T: To, Ta: ta }); };
+    var met = function (w, ea) { var q = M.resolver({ m: mC, w: w, ea: ea, T: To, Ta: ta }).mCH4; return !isFinite(q) ? 'no alcanza' : q < 5e-5 ? 'no hace falta' : f(q, 3) + ' kg/s'; };
+    var dif = function (t, o) { if (t == null) return '<td class="ojo">no evapora</td>'; var d = t - o; return '<td class="' + (d >= 0 ? 'si' : 'ojo') + '">' + (d >= 0 ? '+' : '−') + f(Math.abs(d), 0) + ' °C</td>'; };
+    var igual = S.m === 5 && S.w === 0.75 && S.ea === 0.30 && S.T === 1100 && !S.pre && !S.rec, esRef = function (w, ea) { return Math.abs(w - 0.75) < 1e-6 && Math.abs(ea - 0.30) < 1e-6 && ta === 25; };
+    var tarj = function (tit, sub2, t, o, cl) { var d = t == null ? null : t - o, e = function (v) { return Math.max(0, Math.min(100, v / 1500 * 100)); };
+      return '<div class="ll-c' + (cl ? ' ' + cl : '') + '"><span>' + tit + '</span><small>' + sub2 + '</small><b>' + (t == null ? '&lt; 100' : f(t, 0)) + '<small> °C</small></b>' +
+        '<u><i style="width:' + e(t == null ? 100 : t) + '%"></i><s style="left:' + e(o) + '%"></s></u>' +
+        '<em class="' + (d != null && d >= 0 ? 'si' : 'ojo') + '">' + (d == null ? 'el calor del TEG no alcanza ni para evaporar el agua' : d >= 0 ? 'supera el objetivo de ' + f(o, 0) + ' °C por ' + f(d, 0) + ' °C' : 'faltan ' + f(-d, 0) + ' °C para el objetivo de ' + f(o, 0) + ' °C') + '</em></div>'; };
+    var TB = R.base.Tsin, TC = R.nec.Tsin;
+    $('#ll-dest').innerHTML = tarj('Caso del trabajo', '75 % de agua · 25 % de TEG · 30 % de exceso · sin metano', TB, 1100, 'ref') +
+      (igual ? '' : tarj('Caso elegido', f(wC * 100, 1) + ' % de agua · ' + f((1 - wC) * 100, 1) + ' % de TEG · ' + f(S.ea * 100, 0) + ' % de exceso' + (S.rec ? ' · aire a ' + f(ta, 0) + ' °C' : '') + (R.pre ? ' · preconcentrado' : ''), TC, To));
+    $('#t-ll').innerHTML = 'Es la temperatura que alcanzaría la cámara quemando <b>solo el TEG</b>, sin metano: balance adiabático con ' + quim('Cp') + ' variable (Smith, Van Ness y Abbott) desde 25 °C, contando calentar y vaporizar el agua, y calentar el ' + quim('CO2') + ', el vapor, el ' + quim('N2') + ' y el ' + quim('O2') + ' que sobra. En el caso del trabajo da <b>' + f(TB, 0) + ' °C</b>: faltan ' + f(1100 - TB, 0) + ' °C para los 1100 °C, y ese déficit es el que cubre el metano auxiliar (' + f(R.base.mCH4, 4) + ' kg/s).';
+    // tablas
+    var fw = function (w) { var t = TL(w, S.ea); return '<tr class="' + (esRef(w, S.ea) ? 'ref' : '') + (Math.abs(w - wC) < 1e-6 ? ' act' : '') + '"><td>' + f(w * 100, Math.abs(w * 100 - Math.round(w * 100)) > 1e-6 ? 1 : 0) + ' %</td><td>' + f((1 - w) * 100, Math.abs(w * 100 - Math.round(w * 100)) > 1e-6 ? 1 : 0) + ' %</td><td>' + gr(t) + '</td>' + dif(t, To) + '<td>' + met(w, S.ea) + '</td></tr>'; };
+    var ws = REF_W.map(function (p) { return p[0] / 100; }); if (!ws.some(function (w) { return Math.abs(w - wC) < 1e-6; })) ws.push(wC); ws.sort(function (a, b) { return b - a; });
+    $('#tb-llw').innerHTML = '<table class="ll"><thead><tr><th>Agua</th><th>TEG</th><th>T llama</th><th>Contra ' + f(To, 0) + ' °C</th><th>Metano</th></tr></thead><tbody>' + ws.map(fw).join('') + '</tbody></table>';
+    var fe = function (ea) { var t = TL(wC, ea); return '<tr class="' + (esRef(wC, ea) ? 'ref' : '') + (Math.abs(ea - S.ea) < 1e-6 ? ' act' : '') + '"><td>' + f(ea * 100, 0) + ' %</td><td>' + gr(t) + '</td>' + dif(t, To) + '<td>' + met(wC, ea) + '</td></tr>'; };
+    var es = REF_E.map(function (p) { return p[0] / 100; }); if (!es.some(function (a) { return Math.abs(a - S.ea) < 1e-6; })) es.push(S.ea); es.sort(function (a, b) { return a - b; });
+    $('#tb-lle').innerHTML = '<table class="ll"><thead><tr><th>Exceso de O₂</th><th>T llama</th><th>Contra ' + f(To, 0) + ' °C</th><th>Metano auxiliar</th></tr></thead><tbody>' + es.map(fe).join('') + '</tbody></table>';
+    // gráficos
+    var cw = [], ce = [], v, t;
+    for (v = 40; v <= 90; v += 1) { t = TL(v / 100, S.ea); if (t != null) cw.push([v, t]); }
+    for (v = 0; v <= 60; v += 2) { t = TL(wC, v / 100); if (t != null) ce.push([v, t]); }
+    var ys = function (c) { return c.map(function (p) { return p[1]; }); }, refW = Math.abs(S.ea - 0.30) < 1e-6 && ta === 25, refE = Math.abs(wC - 0.75) < 1e-6 && ta === 25;
+    var pw = refW ? REF_W.map(function (p) { return { x: p[0], y: p[1], color: C.AGUA, hueco: true, r: 4 }; }) : [], pe = refE ? REF_E.map(function (p) { return { x: p[0], y: p[1], color: C.AGUA, hueco: true, r: 4 }; }) : [];
+    var tw = TL(wC, S.ea), weq = M.aguaEquilibrio(S.ea, To, mC, ta), vert = [];
+    if (tw != null && wC * 100 >= 40) pw.push({ x: wC * 100, y: tw, color: C.CH4, r: 6, rot: f(tw, 0) + ' °C', dy: tw > To ? -9 : 24 });
+    if (tw != null) pe.push({ x: S.ea * 100, y: tw, color: C.CH4, r: 6, rot: f(tw, 0) + ' °C', dy: tw > To ? -9 : 24 });
+    if (weq != null && weq > 0.42 && weq < 0.88) vert.push({ x: weq * 100, color: C.H2O, rot: 'llega sola: ' + f(weq * 100, 1) + ' %' });
+    var d = dim(520, 320, 400, 320), ymx = function (c) { return Math.ceil((Math.max(To, Math.max.apply(null, ys(c).concat([0]))) + 60) / 200) * 200; }, ymn = function (c) { return c.length ? Math.max(0, Math.floor((Math.min(To, Math.min.apply(null, ys(c))) - 60) / 200) * 200) : 0; };
+    var vacio = '<p class="lee">Con tanta agua el calor del TEG no alcanza ni para evaporarla: no hay llama que graficar.</p>';
+    $('#g-llw').innerHTML = !cw.length ? vacio : G.lineas({ id: 'lw', w: d.w, h: d.h, alt: 'Temperatura teórica de llama según el agua del residuo', x: { min: 40, max: 90, inv: true, rot: 'Agua en el residuo (%) → más seco', n: 5, paso: 1, tip: function (x) { return f(x, 0) + ' % de agua'; } }, y: { min: ymn(cw), max: ymx(cw), rot: 'T llama (°C)', fmt: function (y) { return f(y, 0); } },
+      series: [{ pts: cw, color: C.CH4, ancho: 3, area: 0.08, nom: 'T llama', tip: function (y) { return f(y, 0) + ' °C'; } }], horiz: [{ y: To, color: C.TINTA, rot: 'objetivo ' + f(To, 0) + ' °C' }], vert: vert, puntos: pw });
+    $('#g-lle').innerHTML = !ce.length ? vacio : G.lineas({ id: 'le', w: d.w, h: d.h, alt: 'Temperatura teórica de llama según el exceso de oxígeno', x: { min: 0, max: 60, rot: 'Exceso de oxígeno (%)', n: 6, paso: 1, tip: function (x) { return f(x, 0) + ' % de exceso'; } }, y: { min: ymn(ce), max: ymx(ce), rot: 'T llama (°C)', fmt: function (y) { return f(y, 0); } },
+      series: [{ pts: ce, color: C.CH4, ancho: 3, area: 0.08, nom: 'T llama', tip: function (y) { return f(y, 0) + ' °C'; } }], horiz: [{ y: To, color: C.TINTA, rot: 'objetivo ' + f(To, 0) + ' °C' }], puntos: pe });
+    var a70 = TL(0.70, S.ea), a75 = TL(0.75, S.ea), e0 = TL(wC, 0), e60 = TL(wC, 0.6);
+    $('#n-llw').innerHTML = 'Con ' + f(S.ea * 100, 0) + ' % de exceso' + (a70 != null && a75 != null ? ', cada punto menos de agua sube la llama unos <b>' + f((a70 - a75) / 5, 0) + ' °C</b>' : '') + (weq != null && weq > 0 && weq < 0.999 ? '; alcanza el objetivo sin metano desde <b>' + f(weq * 100, 1) + ' % de agua</b>.' : '.') + (refW ? ' Los puntos huecos son los valores de referencia del informe.' : '');
+    $('#n-lle').innerHTML = 'Con ' + f(wC * 100, 1) + ' % de agua' + (e0 != null && e60 != null ? ', pasar de 0 a 60 % de exceso baja la llama de ' + f(e0, 0) + ' a <b>' + f(e60, 0) + ' °C</b>: el ' + quim('N2') + ' y el ' + quim('O2') + ' de más entran fríos y hay que calentarlos.' : ', el TEG no alcanza a evaporar el agua.') + (refE ? ' Los puntos huecos son los valores de referencia del informe.' : '');
+  }
   function sensibilidad() {
+    llama();
     var eas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], bal = S.ejeY === 'balance', series = [], ymax = 0, ymin = 0;
     var curva = function (ea) { var pts = []; for (var w = 20; w <= 90; w += 1) { var q = M.resolver({ m: S.m, w: w / 100, ea: ea, T: S.T, Ta: TA() }); pts.push([w, bal ? q.deficit : (isFinite(q.mCH4) ? q.mCH4 : NaN)]); } return pts.filter(function (p) { return isFinite(p[1]); }); };
     eas.forEach(function (ea) { if (Math.abs(ea - S.ea) > 0.005) series.push({ pts: curva(ea), color: C.AZUL, ancho: 1, op: 0.45 }); });
@@ -1617,7 +1688,8 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
       li('<i class="pt" style="background:' + C.AGUA + '"></i>Agua del residuo: ' + f(h.liq, 0) + ' + ' + f(h.vap, 0) + ' + ' + f(h.vapor, 0), f(h.agua, 2) + ' kJ/kmol'));
     h2 += paso(5, 'Balance de energía sin metano', 'Primera ley, cámara adiabática y régimen estacionario: lo que liberan los combustibles = lo que piden los productos.',
       li('Libera el TEG', f(t.libTEG, 2) + ' kJ/s') + (t.trae > 0 ? li('Trae el aire precalentado a ' + f(e.Ta, 0) + ' °C (recuperador)', f(t.trae, 2) + ' kJ/s') : '') + li('Piden: ' + f(t.pide.CO2, 1) + ' + ' + f(t.pide.H2Og, 1) + ' + ' + f(t.pide.O2, 1) + ' + ' + f(t.pide.N2, 1) + ' + ' + f(t.pide.H2Ol, 1), f(t.pideTot, 2) + ' kJ/s') +
-      li(r.deficit > 0 ? 'Falta' : 'Sobra', f(Math.abs(r.deficit), 2) + ' kJ/s', r.deficit > 0 ? 'rojo' : 'verde'));
+      li(r.deficit > 0 ? 'Falta' : 'Sobra', f(Math.abs(r.deficit), 2) + ' kJ/s', r.deficit > 0 ? 'rojo' : 'verde') +
+      li('Temperatura teórica de llama: la T en la que libera = pide, sin metano', r.Tsin == null ? 'menos de 100 °C' : f(r.Tsin, 1) + ' °C'));
     h2 += paso(6, 'Balance con metano', 'Cada kmol de metano entrega su calor de reacción, pero también trae gases y aire que hay que calentar.',
       li('Entrega por kmol', f(-M.DH_CH4, 0) + ' kJ') + li('Se lleva por kmol (CO₂ + 2 H₂O + O₂ y N₂ de su aire)', f(t.pideCH4, 2) + ' kJ') + (t.traeCH4 > 0 ? li('Trae su aire precalentado', f(t.traeCH4, 2) + ' kJ') : '') + li('Queda libre por kmol', f(t.netoCH4, 2) + ' kJ') +
       (r.deficit > 0 ? li('x = ' + f(r.deficit, 2) + ' / ' + f(t.netoCH4, 2), f(x, 7) + ' kmol/s') : li('x', '0 · no hace falta')));
@@ -1628,7 +1700,7 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
     var b = M.resolver(M.BASE), bt = b.t, fil = function (n, mio, suyo, d) { var ok = Math.abs(mio - suyo) / Math.abs(suyo) < 2e-3; return '<tr><td>' + n + '</td><td>' + f(suyo, d) + '</td><td>' + f(mio, d) + '</td><td class="' + (ok ? 'si' : 'ojo') + '">' + (ok ? 'coincide' : 'revisar') + '</td></tr>'; };
     $('#contraste').innerHTML = '<table><thead><tr><th>Caso del trabajo</th><th>A mano</th><th>Simulador</th><th></th></tr></thead><tbody>' +
       fil('ṅ TEG (kmol/s)', bt.nTEG, 0.00832390, 6) + fil('Aire sin metano (kmol/s)', 1.3 * bt.o2est / 0.21, 0.3864, 4) + fil('Libera el TEG (kJ/s)', bt.libTEG, 27049.18, 2) + fil('Piden los productos (kJ/s)', bt.pideTot, 34035.68, 2) +
-      fil('Δh vapor 100 → 1100 °C (kJ/kmol)', bt.h.vapor, 39179.33, 2) + fil('Queda libre por kmol de CH₄ (kJ)', bt.netoCH4, 311972.07, 2) + fil('x (kmol/s)', b.x, 0.0223946, 7) + fil('ṁ CH₄ (kg/s)', b.mCH4, 0.3593, 4) + '</tbody></table>';
+      fil('Δh vapor 100 → 1100 °C (kJ/kmol)', bt.h.vapor, 39179.33, 2) + fil('Queda libre por kmol de CH₄ (kJ)', bt.netoCH4, 311972.07, 2) + fil('T llama sin metano (°C)', b.Tsin, 824, 0) + fil('x (kmol/s)', b.x, 0.0223946, 7) + fil('ṁ CH₄ (kg/s)', b.mCH4, 0.3593, 4) + '</tbody></table>';
     var w0 = M.aguaEquilibrio(0, 1100, 5), w30 = M.aguaEquilibrio(0.3, 1100, 5);
     $('#notas').innerHTML = '<li>El resultado del planteo a mano, <b>0,3593 kg/s</b>, sale idéntico.</li>' +
       '<li>El Δh del vapor de 100 a 1100 °C da ' + f(bt.h.vapor, 2) + ' kJ/kmol, no 39 179,33. El total del agua que figura a mano (17 883,07 kJ/s) ya corresponde al valor correcto, así que el resultado no cambia.</li>' +
@@ -1687,8 +1759,8 @@ td.si{color:var(--ok);font-family:var(--fx)}td.ojo{color:var(--aviso);font-famil
     (MOV.addEventListener ? MOV.addEventListener.bind(MOV, 'change') : MOV.addListener.bind(MOV))(function () { pintar(); });
     document.addEventListener('visibilitychange', function () { if (ES) ES.pausa = document.hidden || S.vista !== 'planta'; });
     G.enlazar($('.vistas'), function (gid, x) {                                   // tocar un gráfico lleva el simulador a ese caso
-      if (gid === 'a') { S.w = Math.max(0.2, Math.min(0.9, Math.round(x) / 100)); if (S.w1 > S.w) S.w1 = S.w; }
-      else if (gid === 't' || gid === 'm') S.ea = Math.round(x) / 100; else if (gid === 'h') S.w1 = Math.max(0.2, Math.round(x) / 100); else return;
+      if (gid === 'a' || gid === 'lw') { S.w = Math.max(0.2, Math.min(0.9, Math.round(x) / 100)); if (S.w1 > S.w) S.w1 = S.w; }
+      else if (gid === 't' || gid === 'm' || gid === 'le') S.ea = Math.round(x) / 100; else if (gid === 'h') S.w1 = Math.max(0.2, Math.round(x) / 100); else return;
       sincronizar(); pintar();
     });
     $('#g-mapa').addEventListener('pointermove', function (e) {
